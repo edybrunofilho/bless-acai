@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14081c" />
+  <meta name="robots" content="noindex" />
+  <title>Área do dono · Bless Açaí</title>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Bless</span>
+      <span class="brand-sub">AÇAÍ</span>
+    </a>
+    <div class="top-actions">
+      <a class="nav-link" href="index.html">Cardápio</a>
+      <button class="nav-link" id="sair" type="button" hidden>Sair</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="loginView">
+      <div class="page-hero">
+        <h1>Entrar</h1>
+        <p>Digite o PIN do painel para ver os pedidos e controlar o estoque.</p>
+      </div>
+      <form class="login-box" id="loginForm" action="javascript:void(0)">
+        <label class="field">PIN
+          <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" required />
+        </label>
+        <button class="primary-btn" type="submit" style="margin-top:12px">Entrar</button>
+      </form>
+    </div>
+    <div id="adminView" hidden>
+      <nav class="tabs admin-tabs" id="adminTabs" aria-label="Áreas do painel">
+        <button class="tab active" type="button" data-panel="pedidos">Pedidos</button>
+        <button class="tab" type="button" data-panel="estoque">Estoque</button>
+      </nav>
+      <div id="pedidosPanel">
+        <div class="page-hero">
+          <h1>Pedidos</h1>
+          <p>Atualize o andamento e o pagamento. O cliente vê isso na página Acompanhar pedido.</p>
+        </div>
+        <div class="filters" id="filtros"></div>
+        <div class="admin-list" id="lista"></div>
+      </div>
+      <div id="estoquePanel" hidden>
+        <div class="page-hero">
+          <h1>Estoque</h1>
+          <p>Marque o que tem e o que está em falta. O cardápio dos clientes atualiza quando o servidor está ligado.</p>
+        </div>
+        <div class="estoque-toolbar">
+          <button class="ghost-btn" type="button" id="estoqueTudoTem">Marcar tudo: Tem</button>
+          <button class="ghost-btn" type="button" id="estoqueTudoNao">Marcar tudo: Não tem</button>
+        </div>
+        <div id="estoqueLista"></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

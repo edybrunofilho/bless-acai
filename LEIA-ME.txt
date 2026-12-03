@@ -1,0 +1,88 @@
+BLESS AÇAÍ — site de cardápio e pedidos
+=======================================
+
+O que tem aqui
+- index.html ........ cardápio: "Monte o seu açaí", Shake de Açaí, Açaí no Copo e Marmita
+- acompanhar.html ... o cliente acompanha o pedido pelo código (BA-XXXX)
+- admin.html ........ área do dono: abas Pedidos e Estoque (protegida por PIN)
+- server.js ......... servidor (só precisa do Node.js 18 ou mais novo, sem instalar nada)
+- js/config.js ...... preços, WhatsApp, endereço da loja e taxa de entrega
+- ruas.json ......... 7.372 ruas de Campo Grande (OpenStreetMap) para a busca de rua
+- img/, fonts/ ...... fotos (já reduzidas) e fontes do site
+- data/ ............. pedidos e estoque ficam salvos aqui (criado pelo servidor)
+
+ANTES DE PUBLICAR: confira estes itens provisórios
+--------------------------------------------------
+1) WHATSAPP (já configurado)
+   O número em js/config.js (WHATSAPP_NUMBER) é 556792375462 (+55 67 9237-5462):
+   Todo pedido abre neste número. Para mudar, use só dígitos começando com 55.
+
+2) ENDEREÇO DA LOJA (origem do cálculo da entrega)
+   Endereço aplicado: Rua Raimundo Maranhão Aires, 83, Campo Grande, MS.
+   No mapa (OpenStreetMap) a rua se chama "Rua Raymundo Maranhão Ayres" e o
+   número 83 não existe, então a coordenada usada é a da RUA (aproximação):
+   latitude -20.5529164, longitude -54.6367925 (STORE_LAT / STORE_LON).
+   Se tiver a coordenada exata da loja, troque esses dois valores em js/config.js
+   (no Google Maps: clique no ponto da loja e copie os números).
+
+3) TAXA DE ENTREGA (PROVISÓRIA)
+   As faixas em js/config.js (FEE_BANDS) são uma sugestão, não um preço
+   definido pela Bless Açaí: até 3 km R$ 5, de 3 a 6 km R$ 8, acima R$ 10.
+   MAX_DELIVERY_KM = 20: acima disso o site avisa "fora da área, combine pelo
+   WhatsApp". Troque pelos valores reais.
+   A distância é pela rota de carro (serviço OSRM); se ele estiver fora do ar,
+   o site usa uma estimativa em linha reta com correção.
+   O cliente também pode escolher "Retirar na loja" (sem taxa).
+
+4) PIN DO PAINEL DO DONO
+   O PIN padrão é 110618. Para usar outro, defina a variável de ambiente
+   ADMIN_PIN no servidor (ex.: ADMIN_PIN=123456) ou troque a linha ADMIN_PIN em
+   server.js. Entre em /admin (ou admin.html) e digite o PIN.
+
+Como rodar no computador
+------------------------
+1) Instale o Node.js (nodejs.org), versão 18 ou mais nova.
+2) Abra um terminal nesta pasta e rode:   node server.js
+3) Abra http://localhost:3000   (outra porta: PORT=3100 node server.js)
+   Admin: http://localhost:3000/admin
+
+Como o cliente pede
+-------------------
+- Monte o seu açaí: tamanho (copo 300/500/700ml ou marmita 1kg), frutas,
+  acompanhamentos e adicionais. O total muda a cada escolha. Frutas e
+  acompanhamentos não têm custo extra; só os adicionais somam (Creme de Kit Kat
+  R$ 5,00; Bis R$ 3,00; Bolacha Oreo R$ 3,00).
+- Shake de Açaí: escolhe o tamanho (300ml R$ 15; 400ml R$ 18; 500ml R$ 20) e o sabor.
+- No pedido: nome, telefone, rua (com busca), número, bairro, complemento e
+  forma de pagamento (Pix, Cartão ou Dinheiro, com ou sem troco). A forma de
+  pagamento é obrigatória: sem ela o pedido não é enviado.
+- O pedido é gravado e abre o WhatsApp com a mensagem pronta ("Pedir pelo
+  WhatsApp"): itens, taxa, distância, total, endereço e pagamento.
+
+Estoque
+-------
+No admin, aba "Estoque": marque "Não tem" no que acabou (tamanhos, frutas,
+acompanhamentos, adicionais, sabores de shake). O item aparece como "Em falta"
+no cardápio. Funciona quando o servidor está ligado.
+
+Cardápio e preços
+-----------------
+Tudo fica em js/config.js (ACAI_BASES, ACAI_ADICIONAIS, SHAKE_TAMANHOS,
+SHAKE_SABORES...). Para trocar um preço, edite o número e salve.
+
+Publicar na internet
+--------------------
+O site precisa rodar o server.js (Node.js) para gravar pedidos, acompanhar o
+status e controlar o estoque. Exemplos com plano grátis:
+- Render (render.com): crie um "Web Service" a partir do seu repositório no GitHub,
+  Build Command: (vazio), Start Command: npm start (ou node server.js).
+- Railway (railway.app): também use node server.js.
+Defina a variável ADMIN_PIN no serviço. Atenção: em planos grátis os arquivos
+da pasta data/ podem ser apagados quando o serviço reinicia, então confirme os
+pedidos também pelo WhatsApp. Hospedagem só de arquivos estáticos (Netlify
+Drop, GitHub Pages) mostra o cardápio, mas não grava pedido nem estoque.
+
+Domínio próprio: o registro é feito por você no provedor de domínio, e depois
+aponte o domínio para o serviço onde o site está publicado.
+
+Instagram: @bles.sacai

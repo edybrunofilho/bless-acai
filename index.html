@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14041f" />
+  <meta name="description" content="Bless Açaí — mais que um açaí, é uma experiência! Monte o seu açaí, peça shakes de açaí e receba em casa em Campo Grande, MS." />
+  <title>Bless Açaí · Cardápio e pedidos</title>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/playfair-700-i.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="img/copos3.webp" as="image" type="image/webp" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#montar">Ir para o cardápio</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Bless Açaí — início">
+      <span class="brand-name">Bless</span>
+      <span class="brand-sub">AÇAÍ</span>
+    </a>
+    <div class="top-actions">
+      <a class="nav-link" href="acompanhar.html"><span class="nav-full">Acompanhar pedido</span><span class="nav-short">Acompanhar</span></a>
+      <button class="cart-btn" id="openCart" type="button" aria-label="Abrir meu pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
+          <path d="M6 6 5 3H2" stroke-linecap="round"/>
+          <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <img class="hero-berries" src="img/berries.webp" alt="" aria-hidden="true" width="560" height="560" />
+    <div class="hero-copy">
+      <h1 id="heroTitle" class="logo"><span class="logo-b">Bless</span><span class="logo-a">AÇAÍ</span></h1>
+      <p class="hero-tag">Mais que um açaí,<br>é uma <em>experiência!</em></p>
+      <div class="hero-cta">
+        <a class="btn-main" href="#montar">Monte o seu açaí</a>
+        <a class="btn-ghost" href="#shake">Ver shakes</a>
+      </div>
+    </div>
+    <img class="hero-photo" src="img/copos3.webp" alt="Três copos de açaí cremoso com banana, morango, granola e calda de chocolate" width="960" height="720" fetchpriority="high" decoding="async" />
+  </section>
+
+  <ul class="chips" aria-label="Destaques">
+    <li class="chip">🍇 Cremoso, saboroso, do seu jeito</li>
+    <li class="chip">🛵 Entrega em Campo Grande</li>
+    <li class="chip">📍 Ou retire na loja</li>
+    <li class="chip"><a href="https://www.instagram.com/bles.sacai/" target="_blank" rel="noopener">📷 @bles.sacai</a></li>
+  </ul>
+
+  <div class="toolbar">
+    <nav class="tabs" id="tabs" aria-label="Seções do cardápio">
+      <a class="tab active" href="#montar" data-sec="montar">Monte o seu</a>
+      <a class="tab" href="#shake" data-sec="shake">Shake de Açaí</a>
+      <a class="tab" href="#copo" data-sec="copo">Açaí no Copo</a>
+      <a class="tab" href="#marmita" data-sec="marmita">Marmita</a>
+    </nav>
+  </div>
+
+  <main class="wrap" id="menu">
+    <noscript><p class="empty-state">Ative o JavaScript para montar e enviar o seu pedido.</p></noscript>
+
+    <section class="section" id="montar" aria-labelledby="t-montar">
+      <header class="section-title">
+        <h2 id="t-montar">Monte o seu açaí</h2>
+        <p>Escolha o tamanho, as frutas, os acompanhamentos e os adicionais. O total muda a cada escolha.</p>
+      </header>
+      <div id="builder" class="builder"><p class="muted-line">Carregando…</p></div>
+    </section>
+
+    <section class="section" id="shake" aria-labelledby="t-shake">
+      <header class="section-title">
+        <h2 id="t-shake">Shake de Açaí</h2>
+        <p>Escolha o tamanho e o sabor.</p>
+      </header>
+      <div id="shakeBox"></div>
+    </section>
+
+    <section class="section" id="copo" aria-labelledby="t-copo">
+      <header class="section-title">
+        <h2 id="t-copo">Açaí no Copo</h2>
+        <p>Cremoso, saboroso, do seu jeito.</p>
+      </header>
+      <div id="copoBox"></div>
+    </section>
+
+    <section class="section" id="marmita" aria-labelledby="t-marmita">
+      <header class="section-title">
+        <h2 id="t-marmita">Marmita 1kg</h2>
+        <p>Para dividir ou matar a vontade.</p>
+      </header>
+      <div id="marmitaBox"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p class="foot-logo"><span class="logo-b">Bless</span> <span class="logo-a">AÇAÍ</span></p>
+    <p>Mais que um açaí, é uma <em>experiência!</em></p>
+    <p><a href="https://www.instagram.com/bles.sacai/" target="_blank" rel="noopener">@bles.sacai</a> · Campo Grande, MS</p>
+    <p><a href="acompanhar.html">Acompanhar pedido</a> · <a href="admin.html">Área do dono</a></p>
+  </footer>
+
+  <button class="order-bar" id="orderBar" type="button" hidden aria-label="Ver meu pedido">
+    <span class="ob-count" id="obCount">0</span>
+    <span class="ob-label">Ver meu pedido</span>
+    <span class="ob-total" id="obTotal"></span>
+  </button>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Meu pedido</h2>
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Fechar pedido">×</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartList"></div>
+      <form class="fields" id="orderFields" novalidate autocomplete="on">
+        <fieldset class="seg-group" id="entregaOpts">
+          <legend>Como você quer receber?</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="fulfillment" value="entrega" checked /><span>🛵 Entrega</span></label>
+            <label class="seg-opt"><input type="radio" name="fulfillment" value="retirada" /><span>📍 Retirar na loja</span></label>
+          </div>
+        </fieldset>
+        <p class="note" id="retiradaNote" hidden>Retirada na loja, sem taxa: <strong id="lojaEnd"></strong></p>
+
+        <label class="field">Seu nome
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como te chamamos?" required />
+        </label>
+        <label class="field">Telefone (WhatsApp)
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(67) 90000-0000" required />
+        </label>
+
+        <div id="enderecoBox" class="fields-inner">
+          <div class="field" id="ruaCombo">
+            <label for="rua">Rua</label>
+            <div class="combo">
+              <input type="text" id="rua" name="rua" autocomplete="off" placeholder="Digite e escolha a rua" role="combobox" aria-expanded="false" aria-controls="ruaList" aria-autocomplete="list" required />
+              <div class="combo-list" id="ruaList" role="listbox" hidden></div>
+            </div>
+          </div>
+          <div class="row2">
+            <label class="field">Número
+              <input type="text" id="numero" name="numero" inputmode="numeric" autocomplete="off" placeholder="123" required />
+            </label>
+            <label class="field">Bairro
+              <input type="text" id="bairro" name="bairro" list="bairroList" placeholder="Bairro" autocomplete="address-level2" />
+              <datalist id="bairroList"></datalist>
+            </label>
+          </div>
+          <label class="field">Complemento / referência
+            <textarea id="complemento" name="complemento" placeholder="Apartamento, ponto de referência…"></textarea>
+          </label>
+          <div class="entrega-box" id="entregaBox" hidden aria-live="polite"></div>
+        </div>
+
+        <fieldset class="pay-fieldset" id="payFieldset">
+          <legend>Forma de pagamento <b class="req">obrigatório</b></legend>
+          <div class="pay" id="payOpts"></div>
+          <div class="troco" id="trocoWrap" hidden>
+            <div class="seg">
+              <label class="seg-opt"><input type="radio" name="trocoOpt" value="sem" checked /><span>Não preciso de troco</span></label>
+              <label class="seg-opt"><input type="radio" name="trocoOpt" value="com" /><span>Preciso de troco</span></label>
+            </div>
+            <label class="field" id="trocoField" hidden>Troco para quanto?
+              <input type="text" id="troco" name="troco" inputmode="decimal" placeholder="Ex.: 50,00" />
+            </label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="drawer-foot">
+      <div class="totals" id="totals"></div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="confirm-btn" id="confirmOrder" type="button">Confirmar pedido</button>
+    </div>
+  </aside>
+
+  <div class="send-screen" id="sendScreen" role="alertdialog" aria-labelledby="sendTitle" aria-modal="true">
+    <div class="send-box">
+      <div class="send-alert" id="sendAlert">Falta enviar seu pedido no WhatsApp</div>
+      <h1 id="sendTitle">Enviar pedido</h1>
+      <p class="muted-line">Seu código</p>
+      <div class="send-code" id="sendCode">BA-····</div>
+      <div class="send-summary" id="sendSummary"></div>
+      <div class="send-actions">
+        <button class="wa-btn" id="btnEnviarWa" type="button">Pedir pelo WhatsApp</button>
+        <button class="ghost-btn" id="btnReabrir" type="button" hidden>Abrir WhatsApp de novo</button>
+        <button class="ghost-btn" id="btnJaEnviei" type="button" hidden>Já enviei</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cardapio.js"></script>
+</body>
+</html>
