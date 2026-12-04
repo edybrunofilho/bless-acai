@@ -11,7 +11,7 @@ const STORE_INSTAGRAM = 'bles.sacai';
 /* ⚠️ PROVISÓRIO: este é o número que veio do site anterior. Troque pelo
    WhatsApp REAL da Bless Açaí (só dígitos, com DDI 55) antes de publicar.
    Todos os pedidos abrem neste número. */
-const WHATSAPP_NUMBER = '556792375462'; // +55 67 9237-5462
+const WHATSAPP_NUMBER = '5567981663975'; // +55 67 98166-3975
 
 /* ----- Loja (ponto de partida da entrega) -----
    Endereço informado: Rua Raimundo Maranhão Aires, 83, Campo Grande, MS.
